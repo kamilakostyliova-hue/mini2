@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chaotyczne przekształcanie obrazu cyfrowego</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="sparkle-field" aria-hidden="true">
+        <span class="sparkle s1"></span>
+        <span class="sparkle s2"></span>
+        <span class="sparkle s3"></span>
+        <span class="sparkle s4"></span>
+        <span class="sparkle s5"></span>
+        <span class="sparkle s6"></span>
+        <span class="sparkle s7"></span>
+        <span class="sparkle s8"></span>
+        <span class="sparkle s9"></span>
+        <span class="sparkle s10"></span>
+        <span class="sparkle s11"></span>
+        <span class="sparkle s12"></span>
+        <span class="sparkle s13"></span>
+        <span class="sparkle s14"></span>
+        <span class="sparkle s15"></span>
+        <span class="sparkle s16"></span>
+        <span class="sparkle s17"></span>
+        <span class="sparkle s18"></span>
+        <span class="sparkle s19"></span>
+        <span class="sparkle s20"></span>
+        <span class="sparkle s21"></span>
+        <span class="sparkle s22"></span>
+        <span class="sparkle s23"></span>
+        <span class="sparkle s24"></span>
+    </div>
+
+    <div class="pearl-wave wave-a"></div>
+    <div class="pearl-wave wave-b"></div>
+    <div class="pearl-wave wave-c"></div>
+    <div class="gold-thread thread-a"></div>
+    <div class="gold-thread thread-b"></div>
+
+    <div class="gold-lines" aria-hidden="true">
+        <span class="gold-line line-a"></span>
+        <span class="gold-line line-b"></span>
+        <span class="gold-line line-c"></span>
+        <span class="gold-line line-d"></span>
+    </div>
+
+    <div class="ornament ornament-left"></div>
+    <div class="ornament ornament-right"></div>
+    <div class="ornament ornament-bottom"></div>
+
+    <div class="floral-cluster floral-top-left" aria-hidden="true">
+        <span class="petal petal-a"></span>
+        <span class="petal petal-b"></span>
+        <span class="petal petal-c"></span>
+        <span class="petal petal-d"></span>
+        <span class="petal petal-e"></span>
+        <span class="leaf leaf-a"></span>
+        <span class="leaf leaf-b"></span>
+        <span class="stem"></span>
+        <span class="flower-core"></span>
+    </div>
+
+    <div class="floral-cluster floral-top-right" aria-hidden="true">
+        <span class="petal petal-a"></span>
+        <span class="petal petal-b"></span>
+        <span class="petal petal-c"></span>
+        <span class="petal petal-d"></span>
+        <span class="petal petal-e"></span>
+        <span class="leaf leaf-a"></span>
+        <span class="leaf leaf-b"></span>
+        <span class="stem"></span>
+        <span class="flower-core"></span>
+    </div>
+
+    <div class="floral-cluster floral-bottom-right" aria-hidden="true">
+        <span class="petal petal-a"></span>
+        <span class="petal petal-b"></span>
+        <span class="petal petal-c"></span>
+        <span class="petal petal-d"></span>
+        <span class="petal petal-e"></span>
+        <span class="leaf leaf-a"></span>
+        <span class="leaf leaf-b"></span>
+        <span class="stem"></span>
+        <span class="flower-core"></span>
+    </div>
+
+    <main class="app-shell">
+        <aside class="control-panel glass-card">
+            <div class="brand-block">
+                <p class="eyebrow">Kamila Kostyliova</p>
+                <h1>Chaotyczne przekształcanie obrazu cyfrowego</h1>
+                <p class="lead">
+                    Edukacyjna aplikacja pokazująca różnice między permutacją, substytucją, rolą klucza i wizualnym chaosem.
+                </p>
+            </div>
+
+            <section class="panel-section">
+                <label class="upload-card" for="imageInput">
+                    <input id="imageInput" type="file" accept=".png,.jpg,.jpeg,.bmp">
+                    <span class="upload-title">Wczytaj obraz</span>
+                    <span class="upload-subtitle">Plik przygotowuje obraz do ręcznego lub automatycznego przetwarzania</span>
+                </label>
+
+                <div class="quick-actions">
+                    <button id="demoButton" class="ghost-button" type="button">Tryb demo</button>
+                    <button id="saveButton" class="ghost-button" type="button">Zapisz wyniki</button>
+                </div>
+            </section>
+
+            <section class="panel-section">
+                <div class="field-group">
+                    <label for="stageSelect">Etap algorytmu</label>
+                    <select id="stageSelect">
+                        <option value="1">Etap 1: przesunięcie wierszy</option>
+                        <option value="2">Etap 2: permutacja Fisher-Yates</option>
+                        <option value="3">Etap 3: permutacja + substytucja</option>
+                    </select>
+                </div>
+
+                <div class="field-group">
+                    <div class="label-row">
+                        <label for="keySlider">Klucz</label>
+                        <span id="keyValue" class="value-pill">128</span>
+                    </div>
+                    <input id="keySlider" type="range" min="0" max="255" value="128">
+                </div>
+
+                <div class="field-group">
+                    <div class="label-row">
+                        <label for="strengthSlider">Siła chaosu</label>
+                        <span id="strengthValue" class="value-pill">42</span>
+                    </div>
+                    <input id="strengthSlider" type="range" min="5" max="100" value="42">
+                </div>
+
+                <div class="auto-update-row">
+                    <label class="auto-update-toggle" for="autoUpdateCheckbox">
+                        <input id="autoUpdateCheckbox" type="checkbox">
+                        <span>Auto update</span>
+                    </label>
+                    <span id="modeStatus" class="overlay-pill">Tryb ręczny</span>
+                </div>
+            </section>
+
+            <section class="panel-section action-panel">
+                <div class="button-stack">
+                    <button id="scrambleButton" class="magic-button" type="button">Scramble</button>
+                    <button id="unscrambleButton" class="secondary-button" type="button">Unscramble</button>
+                    <button id="wrongKeyButton" class="secondary-button" type="button">Zły klucz</button>
+                </div>
+
+                <p class="helper-text" id="statusText">Załaduj obraz lub uruchom tryb demo, aby rozpocząć.</p>
+                <div class="loader" id="loader" aria-hidden="true"></div>
+                <div class="progress-line"><span id="requestProgress"></span></div>
+            </section>
+        </aside>
+
+        <section class="workspace">
+            <section class="hero-card glass-card unified-showcase">
+                <div class="hero-copy">
+                    <p class="eyebrow">Porównanie i Podgląd</p>
+                    <h2>Before / After oraz pokaz krok po kroku</h2>
+                    <p>
+                        W jednym wspólnym panelu wolno porównać efekt transformacji i zatrzymać animację.
+                    </p>
+                </div>
+
+                <div class="unified-grid">
+                    <div class="compare-widget compact-widget">
+                        <div class="card-head compact-head">
+                            <h3>Before / After</h3>
+                        </div>
+                        <div class="compare-frame compact-frame" id="compareFrame">
+                            <img id="compareBefore" class="compare-image" alt="Before">
+                            <div class="compare-after-wrap" id="compareAfterWrap">
+                                <img id="compareAfter" class="compare-image" alt="After">
+                            </div>
+                            <div class="compare-tag before-tag">Before</div>
+                            <div class="compare-tag after-tag">After</div>
+                        </div>
+                        <input id="compareSlider" type="range" min="0" max="100" value="50">
+                    </div>
+
+                    <div class="showcase-card compact-widget inline-showcase">
+                        <div class="card-head center-head compact-head">
+                            <h3>Pokaz krok po kroku</h3>
+                            <span class="overlay-pill" id="showcaseStage">Krok 0 / 0</span>
+                        </div>
+                        <div class="showcase-actions">
+                           <button id="showcaseStartButton" class="magic-button small-button" type="button">▶ Start</button>
+                            <button id="pauseStepsButton" class="secondary-button small-button" type="button">⏸ Pauza</button>
+                            <button id="showcaseNextButton" class="secondary-button small-button" type="button">Krok →</button>
+                        </div>
+                        <div class="step-progress">
+                            <span id="showcaseProgress"></span>
+                        </div>
+                        <div class="showcase-note">
+                            <strong id="showcaseStepTitle">Brak krokow</strong>
+                            <p id="showcaseStepDescription">Uruchom Scramble, aby zobaczyc kolejne operacje algorytmu.</p>
+                        </div>
+                        <div class="showcase-shell compact-frame">
+                            <img id="showcasePreview" alt="Animacja transformacji">
+                            <div class="image-overlay">step by step</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="image-grid">
+                <article class="image-card glass-card">
+                    <div class="card-head">
+                        <h3>Obraz oryginalny</h3>
+                        <span class="overlay-pill" id="originalInfo">Źródło</span>
+                    </div>
+                    <div class="image-shell">
+                        <img id="originalPreview" alt="Oryginalny obraz">
+                        <div class="image-placeholder" id="originalPlaceholder">Brak obrazu</div>
+                        <div class="image-overlay">oryginał</div>
+                    </div>
+                </article>
+
+                <article class="image-card glass-card">
+                    <div class="card-head">
+                        <h3>Obraz przekształcony</h3>
+                        <span class="overlay-pill" id="transformedInfo">Etap 1</span>
+                    </div>
+                    <div class="image-shell">
+                        <img id="transformedPreview" alt="Obraz po transformacji">
+                        <div class="image-placeholder" id="transformedPlaceholder">Brak obrazu</div>
+                        <div class="image-overlay">scrambled</div>
+                    </div>
+                </article>
+
+                <article class="image-card glass-card">
+                    <div class="card-head">
+                        <h3>Obraz odtworzony</h3>
+                        <span class="overlay-pill" id="restoredInfo">Brak obrazu</span>
+                    </div>
+                    <div class="image-shell">
+                        <img id="restoredPreview" alt="Obraz po odtworzeniu">
+                        <div class="image-placeholder" id="restoredPlaceholder">Brak obrazu</div>
+                        <div class="image-overlay">restored</div>
+                    </div>
+                </article>
+            </section>
+
+            <section class="analysis-grid">
+                <article class="analysis-card glass-card">
+                    <div class="card-head">
+                        <h3>Metryki</h3>
+                        <span class="overlay-pill" id="sizeInfo">0 × 0</span>
+                    </div>
+
+                    <div class="metrics-grid">
+                        <div class="metric-box">
+                            <span>Kor. pozioma</span>
+                            <strong data-metric="horizontal">0.000</strong>
+                        </div>
+                        <div class="metric-box">
+                            <span>Kor. pionowa</span>
+                            <strong data-metric="vertical">0.000</strong>
+                        </div>
+                        <div class="metric-box">
+                            <span>Entropia po</span>
+                            <strong data-metric="entropy">0.000</strong>
+                        </div>
+                        <div class="metric-box">
+                            <span>Zmiana pikseli</span>
+                            <strong data-metric="changedRatio">0.0%</strong>
+                        </div>
+                        <div class="metric-box">
+                            <span>Czas trwania</span>
+                            <strong data-metric="processingTime">0 ms</strong>
+                        </div>
+                    </div>
+
+                    <div class="conclusion-stack">
+                        <p id="recoveryText"></p>
+                        <p id="wrongKeyText"></p>
+                    </div>
+                </article>
+
+                <article class="analysis-card glass-card">
+                    <div class="card-head">
+                        <h3>Histogram</h3>
+                        <span class="overlay-pill">base64</span>
+                    </div>
+                    <img id="histogramImage" alt="Histogram analizy">
+                    <div class="histogram-note" id="histogramNote">
+                        <p>Histogram przedstawia rozkład jasności pikseli w obrazie.</p>
+                        <p>Oś pozioma (0-255) oznacza poziom jasności: od czerni (po lewej) do bieli (po prawej).</p>
+                        <p>Oś pionowa pokazuje liczbę pikseli o danej jasności.</p>
+                        <p>Linia niebieska (before) reprezentuje obraz oryginalny, a linia czerwona (after) przedstawia obraz po przekształceniu.</p>
+                        <p>Porównanie histogramów pozwala określić, czy algorytm zmienia tylko położenie pikseli (permutacja), czy również ich wartości (substytucja).</p>
+                        <p>Jeśli histogram się nie zmienia -> zmienia się tylko układ pikseli. Jeśli histogram się zmienia -> zmieniają się także wartości pikseli.</p>
+                    </div>
+                </article>
+
+                <article id="wrongKeySection" class="analysis-card glass-card wrong-key-section is-hidden">
+                    <div class="card-head">
+                        <h3>Analiza błędnego klucza</h3>
+                        <span class="overlay-pill" id="wrongKeyBadge">Brak danych</span>
+                    </div>
+                    <div class="wrong-key-grid">
+                        <div class="wrong-key-preview-shell">
+                            <img id="wrongKeyPreview" alt="Wynik dla błędnego klucza">
+                        </div>
+                        <div class="wrong-key-copy">
+                            <div class="metrics-grid wrong-key-metrics">
+                                <div class="metric-box">
+                                    <span>Średnia różnica abs</span>
+                                    <strong id="wrongMeanAbsDiff">0.000</strong>
+                                </div>
+                                <div class="metric-box">
+                                    <span>Maksymalna różnica</span>
+                                    <strong id="wrongMaxDiff">0</strong>
+                                </div>
+                                <div class="metric-box">
+                                    <span>Współczynnik niezerowy</span>
+                                    <strong id="wrongNonZeroRatio">0.0%</strong>
+                                </div>
+                            </div>
+                            <p class="wrong-key-caption">Unscramble przy użyciu błędnego klucza</p>
+                            <div class="conclusion-stack wrong-key-notes">
+                                <p id="wrongKeyDescription">
+                                    Minimalna zmiana klucza prowadzi do znaczących różnic w obrazie, co wskazuje na wysoką wrażliwość algorytmu na parametry.
+                                </p>
+                                <div class="wrong-key-compare-box">
+                                    <p id="wrongKeyCompareText">
+                                        Poprawny klucz → obraz identyczny<br>
+                                        Błędny klucz → obraz zniszczony
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="wrong-key-conclusion-card">
+                        <h4>Wniosek eksperymentalny</h4>
+                        <p>
+                            Minimalna zmiana klucza prowadzi do całkowicie innego wyniku odtwarzania obrazu.
+                        </p>
+                        <p>
+                            Algorytm wykazuje wysoką wrażliwość na parametry (efekt lawinowy),
+                            jednak nie oznacza to bezpieczeństwa kryptograficznego.
+                        </p>
+                        <p>
+                            Wizualny chaos nie jest równoznaczny z ochroną danych.
+                        </p>
+                    </div>
+                </article>
+
+                <article class="analysis-card glass-card wide-card">
+                    <div class="card-head">
+                        <h3>Porównanie etapów</h3>
+                        <span class="overlay-pill">1 / 2 / 3</span>
+                    </div>
+                    <div id="stageComparison" class="comparison-grid"></div>
+                </article>
+
+                <article class="analysis-card glass-card wide-card">
+                    <div class="card-head">
+                        <h3>Wnioski</h3>
+                        <span class="overlay-pill">analiza</span>
+                    </div>
+                    <div class="insights">
+                        <p id="avalancheText"></p>
+                        <p id="cipherText"></p>
+                    </div>
+                </article>
+            </section>
+        </section>
+    </main>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
